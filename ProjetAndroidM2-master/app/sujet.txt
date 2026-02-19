@@ -1,0 +1,180 @@
+Sujet du projet 2025-2026
+Conditions d’achèvement
+Barbarian Game
+1. Présentation générale
+
+Le Barbarian Game est un mini-jeu en ligne où chaque joueur incarne un barbare qui affronte, dans des combats automatisés, les barbares d’autres joueurs. L’univers est volontairement simple : deux guerriers sauvages se retrouvent sur une arène improvisée, se donnent des coups jusqu’à ce que l’un tombe, puis repartent chacun avec un peu d’expérience.
+L’objectif du joueur n’est pas de contrôler le combat lui-même, mais de gérer la progression de son barbare, d’améliorer ses statistiques et de suivre l’historique de ses exploits.
+
+Chaque joueur possède un compte et un barbare unique. Les combats sont entièrement gérés par le serveur, qui en calcule l'issue en prenant en compte les statistiques des deux protagonistes. Ces statistiques influencent les chances de toucher, d’esquiver, ainsi que les dégâts infligés et subis.
+
+Vous devrez développer un client mobile, soit Android, soit iOS (au choix du binôme), qui interagira exclusivement avec un backend fourni (API HTTP/JSON).
+Aucune logique métier ne doit être reproduite côté application : le serveur simule les combats et renvoie toutes les données nécessaires à leur affichage.
+2. Règles du jeu
+2.1. Le barbare
+
+Chaque joueur possède exactement un barbare associé à son compte.
+Au moment de la création, l’utilisateur choisit :
+
+    un nom (définitif),
+
+    un avatar parmi les images disponibles côté serveur.
+
+Une fois créé, un barbare n’est pas modifiable :
+pas de changement de nom, pas de changement d’avatar, pas de modification directe des statistiques.
+Le joueur peut toutefois supprimer et recréer un barbare, mais il repart alors strictement de zéro.
+2.2. LOVE, EXP et progression
+
+Chaque combat, gagné ou perdu, rapporte de l’EXP (expérience).
+Lorsque l’EXP dépasse un certain seuil, le barbare gagne un point de LOVE (Level Of ViolencE).
+
+Chaque montée de LOVE rapportera automatiquement des points de compétence, que le joueur pourra distribuer comme il le souhaite entre :
+
+    Attaque
+
+    Défense
+
+    Précision
+
+    Évasion
+
+Ces statistiques influencent directement les probabilités de toucher ou d’esquiver, ainsi que les dégâts infligés et reçus.
+2.3. Les combats
+
+Un combat est initié par un joueur via l’API. Le serveur sélectionne alors un adversaire aléatoire parmi les barbares existants (sauf le sien).
+
+Le combat se déroule en plusieurs rounds :
+
+    chaque barbare attaque à tour de rôle ;
+
+    chaque attaque peut toucher ou être esquivée ;
+
+    lorsqu’un barbare n’a plus de points de vie, le combat s’arrête ;
+
+    le serveur renvoie l’intégralité du déroulé du combat dans un format JSON.
+
+Un joueur peut donc être impliqué dans un combat sans être à l’origine de la requête, lorsqu’il sert d’adversaire à un autre joueur.
+Votre application devra donc poller régulièrement (au moins lorsque l’app est en avant-plan) l’historique des combats afin de détecter si de nouveaux affrontements ont eu lieu et en informer l’utilisateur.
+3. Objectif du projet
+
+Vous devrez développer un client mobile complet, en Android ou iOS, qui consomme l’API fournie.
+L’application devra être claire, fonctionnelle, stable et bien architecturée.
+
+Le travail se fait par binômes.
+4. Fonctionnalités obligatoires
+4.1. Authentification
+
+    Inscription (username + mot de passe).
+
+    Connexion via l’API.
+
+    Stockage et utilisation systématique du token Bearer pour toutes les requêtes ultérieures.
+
+    Déconnexion (invalidation du token).
+
+4.2. Gestion du barbare
+
+    Affichage de son barbare actuel (s’il existe).
+
+    Création d’un nouveau barbare : saisie du nom + sélection d’un avatar parmi la liste fournie par l’API.
+
+    Affichage détaillé du barbare (statistiques, LOVE, EXP, points de compétence restants, avatar, etc.).
+
+    Dépense des points de compétence dans les caractéristiques (via le webservice prévu).
+
+4.3. Les combats
+
+    Déclenchement d’un combat.
+
+    Récupération et affichage du résultat : adversaire, vainqueur, EXP gagnée.
+
+    Affichage du déroulé du combat, basé sur la structure JSON fournie par l’API.
+
+    Affichage des avatars des deux barbares impliqués.
+
+    Une animation simple est possible pour les volontaires, mais non obligatoire.
+
+4.4. Historique des combats
+
+    Consultation des derniers combats impliquant le barbare du joueur.
+
+    Vérification régulière lorsqu’un nouvel événement de combat apparaît (uniquement lorsque l’app est visible).
+
+    Notification visuelle dans l’interface lorsque le barbare a été attaqué par un autre joueur.
+
+4.5. Leaderboard
+
+    Affichage du classement global des barbares (basé sur le LOVE puis l’EXP).
+
+    Affichage des avatars, noms, statistiques principales.
+
+    Aucune donnée utilisateur n’est incluse dans ce classement (seules les données des barbares).
+
+4.6. Qualité du code et documentation
+
+    Code clair, structuré, bien commenté.
+
+    Utilisation des bonnes pratiques de l’environnement choisi (architecture recommandée, gestion du cycle de vie, threading, sécurité, etc.).
+
+    Fourniture d’une courte documentation technique expliquant :
+
+        l’architecture de votre application,
+
+        les principaux choix techniques,
+
+        la façon dont un futur développeur pourrait reprendre facilement le projet,
+
+        l’organisation du code.
+
+Cette documentation peut être un simple fichier Markdown.
+5. API fournie
+
+Le backend du jeu vous est donné sous forme d’un ensemble de webservices (PHP/MySQL).
+L’API inclut :
+
+    inscription / connexion / déconnexion,
+
+    création du barbare,
+
+    récupération des avatars,
+
+    gestion des statistiques et points de compétence,
+
+    déclenchement d’un combat et récupération du log,
+
+    récupération de l’historique des combats,
+
+    accès à un leaderboard des barbares.
+
+La documentation OpenAPI complète vous est fournie séparément.
+6. Usage des outils d’IA
+
+L’utilisation d’outils tels que ChatGPT n’est pas interdite, mais elle ne doit en aucun cas remplacer votre compréhension réelle du projet.
+Vous devrez être capables d’expliquer en soutenance :
+
+    ce que fait votre code,
+
+    pourquoi il fonctionne,
+
+    comment vous l’avez structuré,
+
+    comment vous consommez l’API,
+
+    et les éventuels morceaux de code générés par l’IA.
+
+Une soutenance où les étudiants ne comprennent pas leur propre application se passera mal...
+8. Rendu
+
+Votre rendu devra inclure :
+
+    L'archive complète du projet mobile
+
+    Le lien vers le dépot git si il y en a un
+
+    La documentation technique (Markdown ou PDF).
+
+Liens
+
+Doc OpenApi : https://vps.vautard.fr/barbarians/swagger/
+
+URL de base de l'API : https://vps.vautard.fr/barbarians/ws/

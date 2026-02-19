@@ -1,0 +1,39 @@
+### POST login
+POST https://vps.vautard.fr/barbarians/ws/login.php
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "",
+  "password": ""
+}
+
+> {%
+    client.global.set("admin_token", response.body.token);
+    client.test("Request executed successfully", function () {
+        client.assert(response.status === 200, "Response status is not 200");
+    });
+%}
+
+
+###
+GET https://vps.vautard.fr/barbarians/ws/avatars.php
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{admin_token}}
+
+
+
+###
+GET https://vps.vautard.fr/barbarians/avatars/a1.png
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{admin_token}}
+
+###
+GET https://vps.vautard.fr/barbarians/ws/get_barbarian.php?id=199
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{admin_token}}
+
+
